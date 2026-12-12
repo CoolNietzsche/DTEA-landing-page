@@ -8,9 +8,11 @@ import QuoteSlider, { type Slide } from "@/components/site/QuoteSlider";
 import CardRow from "@/components/site/CardRow";
 import ContactBlock from "@/components/site/ContactBlock";
 import Tag from "@/components/site/Tag";
+import PhotoBand from "@/components/site/PhotoBand";
+import { ETHICS_BASE, FEATURED } from "@/lib/gallery";
 
-// DTEA home page. Facts come from DTEA's current site (dtea.et). Anything in [square brackets]
-// is a placeholder for information DTEA still has to supply.
+// DTEA home page. Facts come from dtea.et, DTEA's LinkedIn page, the Ethics Desk and press coverage.
+// Anything in [square brackets] is a placeholder for information DTEA still has to supply.
 
 const PILLARS = [
   { t: "Policy & Advocacy", d: "We work with regulators and policymakers on the rules that shape Ethiopia's digital economy.", i: <path d="M12 3 4 7v5c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V7l-8-4Zm-3 9 2 2 4-4" /> },
@@ -20,9 +22,9 @@ const PILLARS = [
 ];
 
 const PROGRAMS = [
-  { t: "Digital Ethiopia Award", d: "Our annual award for the country's digital breakthroughs.", img: "/img/service-1.jpg", href: "/#events" },
-  { t: "Youth Digital Skill UP", d: "Vision 2030 digital skills training for young students.", img: "/img/service-2.jpg", href: "/#events" },
-  { t: "Ethics Desk", d: "Free ethics templates and guides for SMEs and startups, with CIPE.", img: "/img/service-3.jpg", href: "https://dtea.et/ethicsdesk" },
+  { t: "Global Digital Talent Academy", d: "Digital business training for entrepreneurs, with Alibaba Global Initiatives.", img: "/img/gallery/gdta-launch.jpg", href: "/gallery#digital-talent-academy" },
+  { t: "Public-Private Dialogues", d: "Industry and government around one table, most recently on personal data protection.", img: "/img/gallery/ppd-group.jpg", href: "/gallery#data-protection" },
+  { t: "Ethics Desk", d: "Free ethics templates and guides for SMEs and startups, with CIPE.", img: `${ETHICS_BASE}/batch.jpg`, href: "https://dtea.et/ethicsdesk" },
 ];
 
 const JOIN_STEPS = [
@@ -33,11 +35,10 @@ const JOIN_STEPS = [
 ];
 
 const ENGAGEMENT: HoverItem[] = [
-  { title: "Awareness Creation", text: "Promoting equal digital opportunity and working on the digital divide among citizens.", image: "/img/list-1.jpg" },
-  { title: "Capacity Development", text: "A year-long effort to build digital capacity for our members and stakeholders.", image: "/img/list-2.jpg" },
-  { title: "Regulation & Policy", text: "Taking part in preparing, proclaiming and amending Ethiopia's digital rules and regulations.", image: "/img/list-3.jpg" },
-  { title: "Rural Connectivity", text: "Partnering with global service providers to bring connectivity and content to rural Ethiopia.", image: "/img/list-4.jpg" },
-  { title: "Award & Recognition", text: "The annual Digital Ethiopia award, honouring the people and companies moving the country forward.", image: "/img/list-5.jpg" },
+  { title: "Regulation & Policy", text: "Shaping Ethiopia's digital rules and bringing industry and government together in public-private dialogues.", image: "/img/gallery/ppd-panel.jpg" },
+  { title: "Digital Skills", text: "Training for entrepreneurs and young people, from the Global Digital Talent Academy to the Vision 2030 Youth Digital Skill UP program.", image: "/img/gallery/gdta-launch.jpg" },
+  { title: "Capacity Development", text: "A year-long effort to build digital capacity for our members and stakeholders, including business ethics with the Ethics Desk.", image: `${ETHICS_BASE}/moment-03.jpg` },
+  { title: "Awareness Creation", text: "Promoting equal digital opportunity and working on the digital divide among citizens.", image: `${ETHICS_BASE}/moment-10.jpg` },
 ];
 
 const PLANS = [
@@ -47,17 +48,18 @@ const PLANS = [
 ];
 
 const EVENTS: Slide[] = [
-  { id: "award", name: "Digital Ethiopia Award [YEAR]", place: "[Date] · [Venue], Addis Ababa", text: "The annual award that honours Ethiopia's digital breakthroughs. Nominations open to members and the public.", photo: null, color: "#6B3FD9" },
-  { id: "skillup", name: "Youth Digital Skill UP", place: "[Date] · [Venue]", text: "Vision 2030 digital skills training for young students, run with DTEA members.", photo: null, color: "#F5A945" },
-  { id: "ethics", name: "Ethics First Bootcamp", place: "September 2026 · Addis Ababa", text: "Business ethics training for SMEs and startups with CIPE. Its templates and guides live on in the Ethics Desk.", photo: null, color: "#2E1D5C", href: "https://dtea.et/ethicsdesk" },
+  { id: "ppd", name: "Dialogue On Personal Data Protection", place: "September 2026 · Capital Hotel, Addis Ababa · with CIPE", text: "\"From Policy to Practice\": public and private sector stakeholders together to advance responsible personal data protection in Ethiopia.", photo: "/img/gallery/ppd-panel.jpg", color: "#6B3FD9", href: "/gallery#data-protection" },
+  { id: "ethics", name: "Ethics First Bootcamp", place: "September 2026 · Addis Ababa · with CIPE", text: "A digital business ethics bootcamp for SMEs and startups. Its templates and guides live on in the Ethics Desk.", photo: `${ETHICS_BASE}/batch-thumb.jpg`, color: "#2E1D5C", href: "/gallery#ethics-first" },
+  { id: "netpreneur", name: "Ethiopia Netpreneur Program", place: "2025 · with the Ministry of Innovation and Technology and Alibaba Group", text: "E-commerce and digital business training for Ethiopian founders. Top performers join an immersion at Alibaba's headquarters in Hangzhou.", photo: null, color: "#F5A945" },
+  { id: "gdta", name: "Global Digital Talent Academy Launch", place: "October 2024 · Addis Ababa · with Alibaba Global Initiatives", text: "A training centre to give Ethiopian entrepreneurs and business leaders the digital skills to grow.", photo: "/img/gallery/gdta-launch.jpg", color: "#1F1340", href: "/gallery#digital-talent-academy" },
 ];
 
 const MEMBERS = [1, 2, 3, 4, 5].map((k) => ({ name: "[Member company]", sector: "[Sector]", text: "[One line on what this member does]", chips: ["[Sector]", "[City]"], img: `/img/card-${k}.jpg` }));
 
 const LIBRARY = [
-  { tag: "Position Paper", meta: "[Date]", t: "[Title of DTEA's latest policy position]", href: "/#library", img: "/img/article-1.jpg" },
-  { tag: "Research", meta: "[Date]", t: "[Title of the latest DTEA survey or research report]", href: "/#library", img: "/img/article-2.jpg" },
-  { tag: "Ethiopian Law", meta: "[Date]", t: "[Name of a digital proclamation, explained for members]", href: "/#library", img: "/img/article-3.jpg" },
+  { tag: "DTEA Profile", meta: "September 2025", t: "DTEA Association Profile: vision, mission, values, initiatives and impact", href: "https://dtea.et/download/dtea-association-profile/", img: "/img/gallery/gdta-launch.jpg" },
+  { tag: "Ethiopian Law", meta: "July 2024", t: "Personal Data Protection Proclamation No. 1321/2024, explained for members", href: "/gallery#data-protection", img: "/img/gallery/ppd-panel.jpg" },
+  { tag: "Toolkit", meta: "September 2026", t: "Ethics Desk: codes of conduct, conflict of interest and speak-up templates", href: "https://dtea.et/ethicsdesk", img: `${ETHICS_BASE}/certificates-thumb.jpg` },
 ];
 
 export default function HomePage() {
@@ -66,7 +68,7 @@ export default function HomePage() {
       {/* Hero */}
       <section className="cl-hero">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="cl-hero__bg" src={asset("/img/hero.jpg")} alt="" fetchPriority="high" />
+        <img className="cl-hero__bg" src={asset("/img/gallery/ppd-panel.jpg")} alt="" fetchPriority="high" />
         <div className="cl-hero__shade" aria-hidden="true" />
         <div className="cl-hero__lines" aria-hidden="true" />
         <div className="cl-container cl-hero__inner">
@@ -128,9 +130,9 @@ export default function HomePage() {
           <div className="cl-stats">
             <div className="cl-stat cl-stat--cream" data-reveal="">
               <div className="cl-stat__thumbs" aria-hidden="true">
-                {[1, 2, 3, 4, 5].map((k) => (
+                {["moment-02", "moment-05", "moment-09", "moment-13", "moment-18"].map((k) => (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img key={k} src={asset(`/img/thumb-${k}.jpg`)} alt="" loading="lazy" />
+                  <img key={k} src={asset(`${ETHICS_BASE}/${k}-thumb.jpg`)} alt="" loading="lazy" />
                 ))}
               </div>
               <p className="cl-stat__label">Member companies</p>
@@ -150,14 +152,14 @@ export default function HomePage() {
               <p className="cl-stat__text cl-stat__text--dark">The General Assembly meets at least once a year and elects the Executive Board.</p>
               <div className="cl-stat__row cl-stat__row--end">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img className="cl-stat__photo" src={asset("/img/stat-photo.jpg")} alt="" loading="lazy" />
+                <img className="cl-stat__photo" src={asset(`${ETHICS_BASE}/certificates-thumb.jpg`)} alt="" loading="lazy" />
                 <div>
                   <p className="cl-stat__label">General Assembly</p>
                   <p className="cl-stat__num"><span data-count="1">0</span>/yr</p>
                 </div>
               </div>
             </div>
-            <div className="cl-stat cl-stat--photo" data-reveal="" data-delay="270" style={{ backgroundImage: `url(${asset("/img/stat-bg.jpg")})` }}>
+            <div className="cl-stat cl-stat--photo" data-reveal="" data-delay="270" style={{ backgroundImage: `url(${asset("/img/gallery/ppd-group.jpg")})` }}>
               <div className="cl-stat__glass">
                 <p className="cl-stat__label">Votes per member</p>
                 <p className="cl-stat__num"><span data-count="1">0</span></p>
@@ -192,6 +194,8 @@ export default function HomePage() {
         </div>
       </section>
 
+      <PhotoBand photos={FEATURED} />
+
       {/* Engagement */}
       <section className="cl-section cl-solutions" id="engagement">
         <span className="cl-solutions__burst" aria-hidden="true" />
@@ -203,12 +207,12 @@ export default function HomePage() {
             </div>
             <Link className="cl-btn cl-btn--soft" href="/about" data-reveal="">About DTEA <span className="cl-btn__dot" /></Link>
           </div>
-          <p className="cl-solutions__intro" data-reveal="">Our projects, for our members and for the country.</p>
+          <p className="cl-solutions__intro" data-reveal="">Our projects, for our members and for the country. Pictured: DTEA President Baheru Zeyenu.</p>
           <div className="cl-solutions__body">
             <HoverList items={ENGAGEMENT} />
             <div className="cl-solutions__big" data-reveal="">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={asset("/img/list-big.jpg")} alt="" loading="lazy" />
+              <img src={asset(`${ETHICS_BASE}/baheru-zeyenu.jpg`)} alt="" loading="lazy" />
             </div>
           </div>
         </div>
@@ -225,7 +229,7 @@ export default function HomePage() {
           <div className="cl-process__grid">
             <div className="cl-process__media" data-reveal="">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={asset("/img/process.jpg")} alt="" loading="lazy" />
+              <img src={asset(`${ETHICS_BASE}/certificates.jpg`)} alt="" loading="lazy" />
               <div className="cl-process__badge">
                 <strong>4</strong>
                 <span>Simple steps</span>
@@ -291,7 +295,7 @@ export default function HomePage() {
       <section className="cl-section cl-hubs-section" id="events">
         <div className="cl-hubs-wrap" data-reveal="">
           <div className="cl-hubs-wrap__head">
-            <Tag light>Events</Tag>
+            <Tag light>Recent Events</Tag>
           </div>
           <QuoteSlider slides={EVENTS} />
         </div>

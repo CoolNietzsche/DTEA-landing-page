@@ -43,8 +43,8 @@ export default function Footer() {
               <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
             </li>
             <li>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" strokeWidth="1.3" /></svg>
-              <a href={`tel:${CONTACT.phone.replace(/\s/g, "")}`}>{CONTACT.phone}</a>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" strokeWidth="1.3" /><path d="M7.5 10v6.5M7.5 7.3v.2M11 16.5V10m0 3c0-1.8 1-3 2.6-3s2.4 1 2.4 3v3.5" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" /></svg>
+              <a href={CONTACT.linkedin} target="_blank" rel="noopener noreferrer">DTEA on LinkedIn</a>
             </li>
           </ul>
         </div>

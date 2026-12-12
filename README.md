@@ -63,10 +63,20 @@ Done:
 - Fixed a template bug: `QuoteSlider` used a class with no styles.
 - Checked at 1440px and 390px: no console errors, no broken images, no horizontal scroll.
 
+Also done:
+- Real DTEA logo (dark on white, white version for dark backgrounds) in `public/img/`.
+- Gallery: photo band on the home page and `/gallery` with albums, filters and a full-screen viewer (`lib/gallery.ts`).
+- Real content on Home, About (vision, mission, president, milestones, partners), FAQ and Contact.
+
+Photos: event photos live in `public/img/gallery/`. Ethics First photos are loaded from dtea.et/ethicsdesk for now;
+run `node scripts/localize-photos.mjs` on a machine with internet access to copy them into the repo, then set
+`ETHICS_BASE` in `lib/gallery.ts` to `/img/gallery/ethics`.
+
 Waiting on DTEA:
-- Real logo files (white and dark versions) for `public/img/logo-light.png` and `logo-dark.png`.
-- Phone number, street address, office hours (`lib/site.ts`).
-- Photos for every image slot, event dates, member company names, library documents.
+- Member company names, sectors and logos for the member directory.
+- Executive Board names and roles (About page).
+- Phone number, street address and office hours (`lib/site.ts`).
+- More event photos (Digital Ethiopia Award, Netpreneur cohorts) and the DTEA Association Profile PDF.
 
 Next to build:
 1. Membership: online signup, payment with Chapa (Telebirr, CBE Birr, cards), receipts and member certificates.

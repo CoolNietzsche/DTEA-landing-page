@@ -148,7 +148,7 @@ export default function Header() {
         <h3>Contact Details</h3>
         <ul className="cl-sidepanel__contact">
           <li><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
-          <li><a href={`tel:${CONTACT.phone.replace(/\s/g, "")}`}>{CONTACT.phone}</a></li>
+          <li><a href={CONTACT.linkedin} target="_blank" rel="noopener noreferrer">DTEA on LinkedIn</a></li>
           <li>{CONTACT.address}</li>
         </ul>
       </aside>
