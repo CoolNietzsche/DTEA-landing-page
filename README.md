@@ -1,1 +1,76 @@
-# DTEA-landing-page
+# DTEA website
+
+The new website for the Digital Transformation Ethiopia Association (dtea.et), built with Next.js 15 and React 18
+on top of a "classic site" starter template, in DTEA's "Violet Night" colours.
+
+## Run it
+
+```bash
+npm install
+npm run dev          # http://localhost:3000
+npm run build && npm start
+```
+
+Fonts are self-hosted through `@fontsource` packages (including Noto Sans Ethiopic for Amharic),
+so the build does not need Google Fonts.
+
+To serve under a sub-path for a preview (for example `/preview`), set `NEXT_PUBLIC_BASE_PATH=/preview`
+at build time. Use `asset("/img/...")` from `lib/asset-path.ts` for every `<img>` and CSS background.
+
+## Where things live
+
+| Path | What it is |
+|---|---|
+| `lib/site.ts` | **Start here.** DTEA name, logos, menu, contact details, side-panel action. |
+| `app/(site)/layout.tsx` | Font imports, header, footer, motion. |
+| `app/(site)/site.css` | The whole design system. Colours and fonts are tokens at the top (`--cl-accent`, `--cl-dark` ...). |
+| `app/(site)/page.tsx` | Home page, all sections, with DTEA content. |
+| `app/(site)/about`, `faq`, `contact` | Inner pages, still template placeholders. |
+| `components/site/` | Building blocks (below). |
+| `public/img/` | Placeholder images, each labelled with its slot name and size. Logos are temporary text placeholders. |
+
+## Building blocks
+
+| Component | Use |
+|---|---|
+| `Header` | Glass menu over the hero. Turns white when scrolled, hides on scroll down. Dropdowns on desktop, drawer on mobile, side panel. |
+| `Footer` | Big scrolling words, link columns, contact, copyright. |
+| `SmoothScroll` | Lenis smooth scroll, `[data-reveal]` fade-up (`data-delay` in ms), `[data-count]` count-up. Off for reduced motion. |
+| `Marquee` | Text that scrolls sideways without end. |
+| `ScrollFillText` | Large statement whose words darken as you scroll. |
+| `Tag` | Small label above headings, written `// Label`. |
+| `PageBanner` | Photo banner with title and breadcrumb for inner pages. |
+| `HoverList` | Numbered list; the photo beside it changes on hover. |
+| `QuoteSlider` | Dark band with one slide at a time and floating bubbles. Used for Events on the home page. |
+| `CardRow` | Horizontal snapping row of cards with arrows. Used for the member directory preview. |
+| `ContactBlock` / `ContactForm` | Form plus contact details. The form opens the visitor's email app (no backend yet). |
+| `CtaBand` | Dark closing band with one or two buttons. |
+
+## Status
+
+Done:
+- Home page with real DTEA content from dtea.et (pillars, programs, engagement projects, how to join, membership plans in Birr, events, member directory preview, contact, library).
+- Violet Night palette, Amharic font, self-hosted fonts.
+- Fixed a template bug: `QuoteSlider` used a class with no styles.
+- Checked at 1440px and 390px: no console errors, no broken images, no horizontal scroll.
+
+Waiting on DTEA:
+- Real logo files (white and dark versions) for `public/img/logo-light.png` and `logo-dark.png`.
+- Phone number, street address, office hours (`lib/site.ts`).
+- Photos for every image slot, event dates, member company names, library documents.
+
+Next to build:
+1. Membership: online signup, payment with Chapa (Telebirr, CBE Birr, cards), receipts and member certificates.
+2. Members' portal: login, profile, dues and renewals, invoices, certificate download, members-only documents.
+3. Searchable member directory (public), fed by member profiles.
+4. Events: list and detail pages, registration, QR tickets.
+5. Policy and research library: filterable documents (position papers, research, Ethiopian law).
+6. Admin panel for DTEA staff (planned: Payload CMS with Postgres).
+7. Inner pages (About, FAQ, Contact) with real content, and the Ethics Desk brought into the site.
+
+## Rules for whoever builds on this
+
+1. Real content only. Don't make up figures, members, testimonials or dates. Use a clear `[placeholder]` and list what is missing.
+2. Plain, human copy. No buzzwords, no em dashes.
+3. Check every pass at 1440px and 390px: no console errors, no broken images, no horizontal scroll, menu and links work.
+4. Change the look through the tokens at the top of `site.css` before touching individual rules.
