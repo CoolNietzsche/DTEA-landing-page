@@ -17,6 +17,15 @@ so the build does not need Google Fonts.
 To serve under a sub-path for a preview (for example `/preview`), set `NEXT_PUBLIC_BASE_PATH=/preview`
 at build time. Use `asset("/img/...")` from `lib/asset-path.ts` for every `<img>` and CSS background.
 
+## Deploy a preview on Vercel
+
+1. In Vercel, choose **Add New > Project** and import `CoolNietzsche/dtea-landing-page`.
+2. Keep the defaults (Framework: Next.js, build `next build`). No environment variables are needed.
+3. Deploy. Every push to `main` redeploys; every pull request gets its own preview link.
+
+The preview tells search engines not to index it, so it never competes with the live dtea.et.
+When DTEA approves the switch, set `NEXT_PUBLIC_SITE_LIVE=true` on the live deployment and redeploy.
+
 ## Where things live
 
 | Path | What it is |
