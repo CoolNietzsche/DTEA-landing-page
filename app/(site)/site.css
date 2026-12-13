@@ -910,7 +910,7 @@ html:has(.cl-home) { scroll-behavior: auto; }
 
 /* ---------- Hero slider ---------- */
 .cl-hero__slides { position: absolute; inset: 0; }
-.cl-hero__slide { opacity: 0; animation: none; filter: blur(1px); transform: scale(1.08); transition: opacity 1.6s ease, transform 0s linear 1.6s; }
+.cl-hero__slide { opacity: 0; animation: none; filter: none; transform: scale(1.08); transition: opacity 1.6s ease, transform 0s linear 1.6s; }
 .cl-hero__slide.is-active { opacity: 1; transform: scale(1); transition: opacity 1.6s ease, transform 8s ease-out; }
 @media (prefers-reduced-motion: reduce) {
   .cl-hero__slide, .cl-hero__slide.is-active { transition: none; transform: none; }

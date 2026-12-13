@@ -68,7 +68,16 @@ export default function HomePage() {
     <>
       {/* Hero */}
       <section className="cl-hero">
-        <HeroSlider images={["/img/hero/hero-1.jpg", "/img/hero/hero-2.jpg", "/img/hero/hero-3.jpg", "/img/hero/hero-4.jpg", "/img/hero/hero-5.jpg"]} />
+        <HeroSlider
+          images={[
+            "/img/hero/hero-1-ppd-stage.jpg",
+            "/img/hero/hero-2-ppd-participants.jpg",
+            "/img/hero/hero-3-ppd-group.jpg",
+            "/img/hero/hero-4-gdta-launch.jpg",
+            "/img/hero/hero-5-ethics-certificates.jpg",
+            "/img/hero/hero-6-ethics-group-work.jpg",
+          ]}
+        />
         <div className="cl-hero__shade" aria-hidden="true" />
         <div className="cl-hero__lines" aria-hidden="true" />
         <div className="cl-container cl-hero__inner">
