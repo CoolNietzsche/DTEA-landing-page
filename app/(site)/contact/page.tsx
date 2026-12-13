@@ -16,7 +16,7 @@ export default function ContactPage() {
 
   return (
     <>
-      <PageBanner title="Contact Us" crumb="Contact" image="/img/gallery/ppd-panel.jpg" />
+      <PageBanner title="Contact Us" crumb="Contact" image="/img/gallery/ppd/ppd-15.jpg" />
 
       <section className="cl-section cl-glow">
         <div className="cl-container">

@@ -45,7 +45,7 @@ const QUESTIONS: { q: string; a: React.ReactNode }[] = [
 export default function FaqPage() {
   return (
     <>
-      <PageBanner title="Frequently Asked Questions" crumb="FAQ" image="/img/gallery/ppd-group.jpg" />
+      <PageBanner title="Frequently Asked Questions" crumb="FAQ" image="/img/gallery/ppd/ppd-24.jpg" />
 
       <section className="cl-section">
         <div className="cl-container cl-faq">

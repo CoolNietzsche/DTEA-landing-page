@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { asset } from "@/lib/asset-path";
 import PageBanner from "@/components/site/PageBanner";
 import Tag from "@/components/site/Tag";
@@ -120,7 +121,7 @@ export default function AboutPage() {
             <h2 className="cl-leader__name" style={{ fontSize: 44, lineHeight: "54px", fontWeight: 500, marginTop: 14 }}>{SITE.president}</h2>
             <p style={{ color: "var(--cl-accent-deep)", fontWeight: 600, marginTop: 6 }}>President</p>
             <p className="cl-leader__lead" style={{ marginTop: 18, fontSize: 21, lineHeight: "34px", color: "var(--cl-ink)" }}>Under his leadership DTEA launched the Ethiopia Netpreneur Program with the Ministry of Innovation and Technology and Alibaba Group, building on the Global Digital Talent Academy, and ran the Ethics First bootcamp and the dialogue on personal data protection with CIPE.</p>
-            <p style={{ marginTop: 18 }}>The Executive Board is elected by the General Assembly. [Names and roles of Executive Board members]</p>
+            <p style={{ marginTop: 18 }}>The Executive Board is elected by the General Assembly. <Link href="/team">Meet the Executive Board</Link>.</p>
           </div>
         </div>
       </section>
@@ -145,7 +146,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="cl-section">
+      <section className="cl-section" id="partners">
         <div className="cl-container">
           <div className="cl-head cl-head--center" data-reveal="">
             <Tag>Partners</Tag>

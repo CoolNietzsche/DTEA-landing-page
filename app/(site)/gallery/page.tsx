@@ -11,7 +11,7 @@ export default function GalleryPage() {
   const total = ALBUMS.reduce((n, a) => n + a.photos.length, 0);
   return (
     <>
-      <PageBanner title="Gallery" image="/img/gallery/ppd-group.jpg" />
+      <PageBanner title="Gallery" image="/img/gallery/ppd/ppd-24.jpg" />
 
       <section className="cl-section">
         <div className="cl-container">

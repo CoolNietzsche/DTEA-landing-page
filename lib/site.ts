@@ -9,7 +9,7 @@ export const SITE = {
   nameAm: "ዲጂታል ኢትዮጵያ",
   tagline: "Enabling Digital Ethiopia. A non-profit association and the voice of the country's digital industry, founded in 2021.",
   founded: 2021,
-  president: "Baheru Zeyenu",
+  president: "Bahru Zeinu",
   vision: "DTEA envisions a digitally transformed Ethiopia, enhancing lives, empowering businesses, and fostering inclusive growth.",
   mission: "DTEA catalyzes Ethiopia's digital economy transition, providing access, fostering innovation, and empowering individuals and businesses for sustainable development.",
   logoLight: "/img/logo-light.png", // used on the dark hero
@@ -23,7 +23,8 @@ export const MENU: SiteMenuItem[] = [
     label: "About",
     children: [
       { label: "About DTEA", href: "/about" },
-      { label: "Leadership & Partners", href: "/about#leadership" },
+      { label: "Leadership & Team", href: "/team" },
+      { label: "Partners", href: "/about#partners" },
       { label: "FAQ", href: "/faq" },
       { label: "Contact Us", href: "/contact" },
     ],

@@ -72,9 +72,16 @@ Photos: event photos live in `public/img/gallery/`. Ethics First photos are load
 run `node scripts/localize-photos.mjs` on a machine with internet access to copy them into the repo, then set
 `ETHICS_BASE` in `lib/gallery.ts` to `/img/gallery/ethics`.
 
+Also done (13 Dec):
+- Hero is a slider with no controls: five photos cross-fade every 6 seconds (`components/site/HeroSlider.tsx`, photos in `public/img/hero/`).
+- 27 new photos from the personal data protection dialogue in `public/img/gallery/ppd/`.
+- Team page (`/team`, data in `lib/team.ts`) with the Executive Board members known so far.
+
 Waiting on DTEA:
 - Member company names, sectors and logos for the member directory.
-- Executive Board names and roles (About page).
+- Full Executive Board list, Yonas's surname and photo, and one line on each member's responsibilities (`lib/team.ts`).
+- Confirm Hailu Bogale's photo: the Ethics Desk captions that photo "Hailu Kassaye".
+- Confirm the dialogue date: the hall banner says 28 Sep 2026, the LinkedIn poster says 26 Sep 2026.
 - Phone number, street address and office hours (`lib/site.ts`).
 - More event photos (Digital Ethiopia Award, Netpreneur cohorts) and the DTEA Association Profile PDF.
 
