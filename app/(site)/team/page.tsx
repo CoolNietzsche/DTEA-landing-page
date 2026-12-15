@@ -48,7 +48,7 @@ export default function TeamPage() {
         tag="Get Involved"
         title="Help Shape Ethiopia's Digital Economy"
         text="Members vote at the General Assembly, which elects the Executive Board."
-        primary={{ label: "Become A Member", href: "/#membership" }}
+        primary={{ label: "Become A Member", href: "/join" }}
         secondary={{ label: "Contact Us", href: "/contact" }}
       />
     </>

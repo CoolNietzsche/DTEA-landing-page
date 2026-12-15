@@ -23,8 +23,8 @@ const PILLARS = [
 ];
 
 const PROGRAMS = [
-  { t: "Global Digital Talent Academy", d: "Digital business training for entrepreneurs, with Alibaba Global Initiatives.", img: "/img/gallery/gdta-launch.jpg", href: "/gallery#digital-talent-academy" },
-  { t: "Public-Private Dialogues", d: "Industry and government around one table, most recently on personal data protection.", img: "/img/gallery/ppd/ppd-24.jpg", href: "/gallery#data-protection" },
+  { t: "Global Digital Talent Academy", d: "Digital business training for entrepreneurs, with Alibaba Global Initiatives.", img: "/img/gallery/gdta-launch.jpg", href: "/events/global-digital-talent-academy-launch-2024" },
+  { t: "Public-Private Dialogues", d: "Industry and government around one table, most recently on personal data protection.", img: "/img/gallery/ppd/ppd-24.jpg", href: "/events/personal-data-protection-dialogue-2026" },
   { t: "Ethics Desk", d: "Free ethics templates and guides for SMEs and startups, with CIPE.", img: `${ETHICS_BASE}/batch.jpg`, href: "https://dtea.et/ethicsdesk" },
 ];
 
@@ -49,17 +49,17 @@ const PLANS = [
 ];
 
 const EVENTS: Slide[] = [
-  { id: "ppd", name: "Dialogue On Personal Data Protection", place: "September 2026 · Capital Hotel, Addis Ababa · with CIPE", text: "\"From Policy to Practice\": public and private sector stakeholders together to advance responsible personal data protection in Ethiopia.", photo: "/img/gallery/ppd/ppd-15.jpg", color: "#6B3FD9", href: "/gallery#data-protection" },
-  { id: "ethics", name: "Ethics First Bootcamp", place: "September 2026 · Addis Ababa · with CIPE", text: "A digital business ethics bootcamp for SMEs and startups. Its templates and guides live on in the Ethics Desk.", photo: `${ETHICS_BASE}/batch-thumb.jpg`, color: "#2E1D5C", href: "/gallery#ethics-first" },
-  { id: "netpreneur", name: "Ethiopia Netpreneur Program", place: "2025 · with the Ministry of Innovation and Technology and Alibaba Group", text: "E-commerce and digital business training for Ethiopian founders. Top performers join an immersion at Alibaba's headquarters in Hangzhou.", photo: null, color: "#F5A945" },
-  { id: "gdta", name: "Global Digital Talent Academy Launch", place: "October 2024 · Addis Ababa · with Alibaba Global Initiatives", text: "A training centre to give Ethiopian entrepreneurs and business leaders the digital skills to grow.", photo: "/img/gallery/gdta-launch.jpg", color: "#1F1340", href: "/gallery#digital-talent-academy" },
+  { id: "ppd", name: "Dialogue On Personal Data Protection", place: "September 2026 · Capital Hotel, Addis Ababa · with CIPE", text: "\"From Policy to Practice\": public and private sector stakeholders together to advance responsible personal data protection in Ethiopia.", photo: "/img/gallery/ppd/ppd-15.jpg", color: "#6B3FD9", href: "/events/personal-data-protection-dialogue-2026" },
+  { id: "ethics", name: "Ethics First Bootcamp", place: "September 2026 · Addis Ababa · with CIPE", text: "A digital business ethics bootcamp for SMEs and startups. Its templates and guides live on in the Ethics Desk.", photo: `${ETHICS_BASE}/batch-thumb.jpg`, color: "#2E1D5C", href: "/events/ethics-first-bootcamp-2026" },
+  { id: "netpreneur", name: "Ethiopia Netpreneur Program", place: "2025 · with the Ministry of Innovation and Technology and Alibaba Group", text: "E-commerce and digital business training for Ethiopian founders. Top performers join an immersion at Alibaba's headquarters in Hangzhou.", photo: null, color: "#F5A945", href: "/events/ethiopia-netpreneur-program-2025" },
+  { id: "gdta", name: "Global Digital Talent Academy Launch", place: "October 2024 · Addis Ababa · with Alibaba Global Initiatives", text: "A training centre to give Ethiopian entrepreneurs and business leaders the digital skills to grow.", photo: "/img/gallery/gdta-launch.jpg", color: "#1F1340", href: "/events/global-digital-talent-academy-launch-2024" },
 ];
 
 const MEMBERS = [1, 2, 3, 4, 5].map((k) => ({ name: "[Member company]", sector: "[Sector]", text: "[One line on what this member does]", chips: ["[Sector]", "[City]"], img: `/img/card-${k}.jpg` }));
 
 const LIBRARY = [
   { tag: "DTEA Profile", meta: "September 2025", t: "DTEA Association Profile: vision, mission, values, initiatives and impact", href: "https://dtea.et/download/dtea-association-profile/", img: "/img/gallery/gdta-launch.jpg" },
-  { tag: "Ethiopian Law", meta: "July 2024", t: "Personal Data Protection Proclamation No. 1321/2024, explained for members", href: "/gallery#data-protection", img: "/img/gallery/ppd/ppd-15.jpg" },
+  { tag: "Ethiopian Law", meta: "July 2024", t: "Personal Data Protection Proclamation No. 1321/2024, explained for members", href: "/library?type=Law", img: "/img/gallery/ppd/ppd-15.jpg" },
   { tag: "Toolkit", meta: "September 2026", t: "Ethics Desk: codes of conduct, conflict of interest and speak-up templates", href: "https://dtea.et/ethicsdesk", img: `${ETHICS_BASE}/certificates-thumb.jpg` },
 ];
 
@@ -100,7 +100,7 @@ export default function HomePage() {
             <ul className="cl-hero__labels" aria-label="What we do">
               <li><Link href="/#about"><Sparkle />Policy &amp; Advocacy</Link></li>
               <li><Link href="/#programs"><Sparkle />Programs</Link></li>
-              <li><Link href="/#membership"><Sparkle />Membership</Link></li>
+              <li><Link href="/join"><Sparkle />Membership</Link></li>
             </ul>
           </div>
         </div>
@@ -290,7 +290,7 @@ export default function HomePage() {
                     </li>
                   ))}
                 </ul>
-                <Link className="cl-btn cl-btn--block" href="/#membership">Join Online</Link>
+                <Link className="cl-btn cl-btn--block" href={`/join?plan=${p.t.toLowerCase()}`}>Join Online</Link>
               </div>
             ))}
           </div>
@@ -338,7 +338,7 @@ export default function HomePage() {
             ))}
           </CardRow>
           <div className="cl-center" data-reveal="">
-            <Link className="cl-btn" href="/#members">Search All Members <span className="cl-btn__dot" /></Link>
+            <Link className="cl-btn" href="/members">Search All Members <span className="cl-btn__dot" /></Link>
           </div>
         </div>
       </section>
@@ -354,7 +354,7 @@ export default function HomePage() {
           <div>
             <div className="cl-articles__head" data-reveal="">
               <h2>Policy Positions, Research And Digital Law</h2>
-              <Link className="cl-btn cl-btn--soft" href="/#library">Open The Library <span className="cl-btn__dot" /></Link>
+              <Link className="cl-btn cl-btn--soft" href="/library">Open The Library <span className="cl-btn__dot" /></Link>
             </div>
             {LIBRARY.map((a, k) => (
               <div key={k} data-reveal="" data-delay={k * 80}>

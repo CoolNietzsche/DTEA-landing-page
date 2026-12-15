@@ -85,14 +85,31 @@ Waiting on DTEA:
 - Phone number, street address and office hours (`lib/site.ts`).
 - More event photos (Digital Ethiopia Award, Netpreneur cohorts) and the DTEA Association Profile PDF.
 
+Also done (15 Dec), front end ready for the backend:
+- `/events` and `/events/[slug]`: real past events with photos, an "upcoming" slot and registration/notify forms (`lib/events.ts`).
+- `/library`: searchable, filterable documents: DTEA publications, toolkits and four Ethiopian digital laws (`lib/library.ts`).
+- `/members`: searchable directory with sector and city filters. Shows SAMPLE entries until DTEA's member list arrives (`lib/members.ts`).
+- `/join`: four-step application (plan, details, payment, review). Today it sends the application by email with bank transfer details.
+- `/portal` (sign-in) and `/portal/demo`: members' area with sample data: membership, profile and live directory preview,
+  payments, printable certificate, members-only documents, event registrations.
+- Footer newsletter form; menu and all links point to real pages.
+
+Where the backend plugs in (search the code for these comments):
+| Front end | Today | With the backend |
+|---|---|---|
+| `components/site/JoinFlow.tsx` `submit()` | Email + bank transfer | POST /api/membership, then Chapa checkout (Telebirr, CBE Birr, card); webhook activates the member |
+| `components/site/SignIn.tsx` | Message only | Payload CMS auth, redirect to the members' area |
+| `components/site/PortalDemo.tsx` `DEMO` | Sample data | Signed-in member from the API |
+| `components/site/InterestForm.tsx` | Email | POST event registration, email a QR ticket |
+| `components/site/NewsletterForm.tsx` | Email | Mailing tool (Brevo or Mailchimp) |
+| `lib/events.ts`, `lib/library.ts`, `lib/members.ts`, `lib/gallery.ts`, `lib/team.ts` | Files in the repo | Payload CMS collections managed by DTEA staff |
+
 Next to build:
-1. Membership: online signup, payment with Chapa (Telebirr, CBE Birr, cards), receipts and member certificates.
-2. Members' portal: login, profile, dues and renewals, invoices, certificate download, members-only documents.
-3. Searchable member directory (public), fed by member profiles.
-4. Events: list and detail pages, registration, QR tickets.
-5. Policy and research library: filterable documents (position papers, research, Ethiopian law).
-6. Admin panel for DTEA staff (planned: Payload CMS with Postgres).
-7. Inner pages (About, FAQ, Contact) with real content, and the Ethics Desk brought into the site.
+1. Backend: Payload CMS + Postgres (content, members, admin panel), hosting decision.
+2. Chapa payments, receipts and certificates; real sign-in for the members' area.
+3. Amharic version.
+4. Bring the Ethics Desk into the site; copy its photos into the repo.
+5. Switch dtea.et to the new site and set `NEXT_PUBLIC_SITE_LIVE=true`.
 
 ## Rules for whoever builds on this
 

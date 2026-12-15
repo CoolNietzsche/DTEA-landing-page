@@ -14,7 +14,7 @@ const QUESTIONS: { q: string; a: React.ReactNode }[] = [
   },
   {
     q: "Who can become a member?",
-    a: <>Students, professionals and companies working in or with Ethiopia&apos;s digital economy. There are three plans: Student (500 Birr a year), Professional (2,000 Birr a year) and Company (10,000 Birr a year). <Link href="/#membership">Compare the plans</Link>.</>,
+    a: <>Students, professionals and companies working in or with Ethiopia&apos;s digital economy. There are three plans: Student (500 Birr a year), Professional (2,000 Birr a year) and Company (10,000 Birr a year). <Link href="/join">Compare the plans</Link>.</>,
   },
   {
     q: "What do members get?",

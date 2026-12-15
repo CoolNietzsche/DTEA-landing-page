@@ -16,7 +16,6 @@ export const SITE = {
   logoDark: "/img/logo-dark.png", // used on white backgrounds
 };
 
-// Pages not built yet point to their section on the home page for now.
 export const MENU: SiteMenuItem[] = [
   { label: "Home", href: "/" },
   {
@@ -32,20 +31,20 @@ export const MENU: SiteMenuItem[] = [
   {
     label: "Programs",
     children: [
-      { label: "Global Digital Talent Academy", href: "/#programs" },
-      { label: "Public-Private Dialogues", href: "/#programs" },
+      { label: "All Events", href: "/events" },
+      { label: "Global Digital Talent Academy", href: "/events/global-digital-talent-academy-launch-2024" },
+      { label: "Public-Private Dialogues", href: "/events/personal-data-protection-dialogue-2026" },
       { label: "Ethics Desk", href: "https://dtea.et/ethicsdesk", external: true },
-      { label: "Events", href: "/#events" },
     ],
   },
   { label: "Gallery", href: "/gallery" },
-  { label: "Library", href: "/#library" },
+  { label: "Library", href: "/library" },
   {
     label: "Members",
     children: [
-      { label: "Member Directory", href: "/#members" },
-      { label: "Become A Member", href: "/#membership" },
-      { label: "Membership FAQ", href: "/faq" },
+      { label: "Member Directory", href: "/members" },
+      { label: "Become A Member", href: "/join" },
+      { label: "Member Login", href: "/portal" },
     ],
   },
 ];
@@ -62,4 +61,4 @@ export const CONTACT = {
 };
 
 // Call-to-action in the side panel and mobile menu.
-export const PRIMARY_ACTION: SiteLink = { label: "Become A Member", href: "/#membership" };
+export const PRIMARY_ACTION: SiteLink = { label: "Become A Member", href: "/join" };

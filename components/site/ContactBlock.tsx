@@ -48,7 +48,7 @@ export default function ContactBlock({ band = true }: { band?: boolean }) {
               <div>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm10 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM2 20c0-3 2.2-5 5-5s5 2 5 5m0 0c0-3 2.2-5 5-5s5 2 5 5" fill="none" stroke="currentColor" strokeWidth="1.3" /></svg>
                 <h4>Membership:</h4>
-                <p><a href="/#membership">Student, professional and company plans</a></p>
+                <p><a href="/join">Student, professional and company plans</a></p>
               </div>
             </div>
           </div>

@@ -28,7 +28,7 @@ export default function GalleryPage() {
         tag="Join Us"
         title="Be Part Of The Next Event"
         text="Members are the first to hear about DTEA dialogues, trainings and programs."
-        primary={{ label: "Become A Member", href: "/#membership" }}
+        primary={{ label: "Become A Member", href: "/join" }}
         secondary={{ label: "Contact Us", href: "/contact" }}
       />
     </>

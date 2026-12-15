@@ -167,7 +167,7 @@ export default function AboutPage() {
         tag="Join DTEA"
         title="Help Shape Ethiopia's Digital Economy"
         text="Become a member, partner with us, or come to our next dialogue."
-        primary={{ label: "Become A Member", href: "/#membership" }}
+        primary={{ label: "Become A Member", href: "/join" }}
         secondary={{ label: "Read The FAQ", href: "/faq" }}
       />
     </>

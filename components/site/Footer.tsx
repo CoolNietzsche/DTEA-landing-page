@@ -2,6 +2,7 @@ import Link from "next/link";
 import { CONTACT, SITE } from "@/lib/site";
 import { asset } from "@/lib/asset-path";
 import Marquee from "./Marquee";
+import NewsletterForm from "./NewsletterForm";
 
 const Arrow = () => (
   <svg className="cl-footer__chev" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 2 4 4-4 4M6 2l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.1" /></svg>
@@ -17,16 +18,19 @@ export default function Footer() {
         <div>
           <h4>Quick Links</h4>
           <ul className="cl-footer__links">
-            <li><Arrow /><Link href="/#programs">Programs</Link></li>
-            <li><Arrow /><Link href="/#library">Policy &amp; Research</Link></li>
-            <li><Arrow /><Link href="/#events">Events</Link></li>
+            <li><Arrow /><Link href="/events">Events</Link></li>
+            <li><Arrow /><Link href="/library">Library</Link></li>
+            <li><Arrow /><Link href="/gallery">Gallery</Link></li>
+            <li><Arrow /><Link href="/members">Members</Link></li>
           </ul>
         </div>
         <div>
           <h4>Useful Links</h4>
           <ul className="cl-footer__links cl-footer__links--2col">
-            <li><Arrow /><Link href="/#membership">Join DTEA</Link></li>
+            <li><Arrow /><Link href="/join">Join DTEA</Link></li>
+            <li><Arrow /><Link href="/portal">Member Login</Link></li>
             <li><Arrow /><Link href="/about">About Us</Link></li>
+            <li><Arrow /><Link href="/team">Our Team</Link></li>
             <li><Arrow /><Link href="/faq">FAQ</Link></li>
             <li><Arrow /><Link href="/contact">Contact Us</Link></li>
           </ul>
@@ -52,6 +56,7 @@ export default function Footer() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={asset(SITE.logoDark)} alt={SITE.name} width={170} height={62} />
           <p>{SITE.tagline}</p>
+          <NewsletterForm to={CONTACT.email} />
         </div>
       </div>
       <div className="cl-footer__bottom">
